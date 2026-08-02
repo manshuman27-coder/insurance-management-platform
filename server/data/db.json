@@ -1,0 +1,24 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "System Admin",
+      "email": "admin@insure.com",
+      "password": "5a870f3d4199306ea4c5fbe86c4cddf7:28b10c14750f2cb93c0b526d38e344a8d45bf99b1cfc0a4ba8216aaad28529319db6551512191ec546c74d78c801ef1ab810cb052b65904d31be275e6e429804",
+      "role": "admin"
+    }
+  ],
+  "customers": [],
+  "policies": [],
+  "claims": [],
+  "payments": [],
+  "documents": [],
+  "seq": {
+    "users": 1,
+    "customers": 0,
+    "policies": 0,
+    "claims": 0,
+    "payments": 0,
+    "documents": 0
+  }
+}

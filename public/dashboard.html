@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurance Management Platform — Dashboard</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="brand">
+        Insurance Platform
+        <div><span class="role-badge" id="roleBadge">role</span></div>
+      </div>
+      <nav id="navButtons">
+        <button data-panel="overview" class="active">Overview</button>
+        <button data-panel="customers">Customers</button>
+        <button data-panel="policies">Policies</button>
+        <button data-panel="claims">Claims</button>
+        <button data-panel="premiums">Premiums</button>
+        <button data-panel="documents">Documents</button>
+        <button data-panel="staff" id="navStaff" style="display:none">Staff (Admin)</button>
+      </nav>
+      <div class="logout">
+        <button class="btn secondary small" style="width:calc(100% - 40px);margin-left:20px" onclick="logout()">Log out</button>
+      </div>
+    </div>
+
+    <div class="main">
+
+      <!-- OVERVIEW / REPORTS -->
+      <section id="panel-overview" class="tab-panel active">
+        <h2>Overview</h2>
+        <p class="section-sub">Business snapshot from the Reports module.</p>
+        <div id="overviewContent"></div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section id="panel-customers" class="tab-panel">
+        <h2>Customer Management</h2>
+        <p class="section-sub">Register, search, and review customer profiles.</p>
+
+        <div class="card" id="customerCreateCard">
+          <h3>Register Customer</h3>
+          <form id="customerForm" class="grid-form">
+            <div><label>Name</label><input required id="custName"></div>
+            <div><label>Email</label><input required type="email" id="custEmail"></div>
+            <div><label>Phone</label><input id="custPhone"></div>
+            <div><label>DOB</label><input type="date" id="custDob"></div>
+            <div style="grid-column:1/-1"><label>Address</label><input id="custAddress"></div>
+          </form>
+          <div class="form-actions"><button class="btn" onclick="submitCustomer(event)">Save Customer</button></div>
+        </div>
+
+        <div class="card">
+          <h3>Customers</h3>
+          <input placeholder="Search by name, email or phone…" id="custSearch" style="max-width:280px;margin-bottom:12px" oninput="loadCustomers()">
+          <div id="customersTable"></div>
+        </div>
+      </section>
+
+      <!-- POLICIES -->
+      <section id="panel-policies" class="tab-panel">
+        <h2>Policy Management</h2>
+        <p class="section-sub">Create policies and manage their lifecycle.</p>
+
+        <div class="card" id="policyCreateCard">
+          <h3>Create Policy</h3>
+          <form class="grid-form">
+            <div><label>Customer ID</label><input required id="polCustomerId" type="number" min="1"></div>
+            <div><label>Policy Type</label><input required id="polType" placeholder="Health / Life / Auto"></div>
+            <div><label>Premium Amount</label><input required id="polPremium" type="number" min="0"></div>
+            <div><label>Start Date</label><input required id="polStart" type="date"></div>
+            <div><label>End Date</label><input required id="polEnd" type="date"></div>
+          </form>
+          <div class="form-actions"><button class="btn" onclick="submitPolicy(event)">Create Policy</button></div>
+        </div>
+
+        <div class="card">
+          <h3>Policies</h3>
+          <div id="policiesTable"></div>
+        </div>
+      </section>
+
+      <!-- CLAIMS -->
+      <section id="panel-claims" class="tab-panel">
+        <h2>Claim Management</h2>
+        <p class="section-sub">Submit claims and process approvals.</p>
+
+        <div class="card" id="claimCreateCard">
+          <h3>Submit Claim</h3>
+          <form class="grid-form">
+            <div><label>Policy ID</label><input required id="claimPolicyId" type="number" min="1"></div>
+            <div><label>Claim Amount</label><input required id="claimAmount" type="number" min="0"></div>
+            <div style="grid-column:1/-1"><label>Reason</label><input required id="claimReason" placeholder="Describe the claim"></div>
+          </form>
+          <div class="form-actions"><button class="btn" onclick="submitClaim(event)">Submit Claim</button></div>
+        </div>
+
+        <div class="card">
+          <h3>Claims</h3>
+          <div id="claimsTable"></div>
+        </div>
+      </section>
+
+      <!-- PREMIUMS -->
+      <section id="panel-premiums" class="tab-panel">
+        <h2>Premium Tracking</h2>
+        <p class="section-sub">Record payments and monitor overdue premiums.</p>
+
+        <div class="card" id="premiumCreateCard">
+          <h3>Record Payment</h3>
+          <form class="grid-form">
+            <div><label>Policy ID</label><input required id="premPolicyId" type="number" min="1"></div>
+            <div><label>Amount</label><input required id="premAmount" type="number" min="0"></div>
+          </form>
+          <div class="form-actions"><button class="btn" onclick="submitPremium(event)">Record Paid Premium</button></div>
+        </div>
+
+        <div class="card" id="premiumScheduleCard">
+          <h3>Schedule Upcoming Premium (for overdue demo)</h3>
+          <form class="grid-form">
+            <div><label>Policy ID</label><input required id="schedPolicyId" type="number" min="1"></div>
+            <div><label>Amount</label><input required id="schedAmount" type="number" min="0"></div>
+            <div><label>Due Date</label><input required id="schedDue" type="date"></div>
+          </form>
+          <div class="form-actions"><button class="btn secondary" onclick="submitSchedule(event)">Schedule</button></div>
+        </div>
+
+        <div class="card">
+          <h3>Payments</h3>
+          <div id="premiumsTable"></div>
+        </div>
+      </section>
+
+      <!-- DOCUMENTS -->
+      <section id="panel-documents" class="tab-panel">
+        <h2>Document Management</h2>
+        <p class="section-sub">Upload identity/policy documents and download them back.</p>
+
+        <div class="card">
+          <h3>Upload Document</h3>
+          <form class="grid-form" enctype="multipart/form-data">
+            <div><label>Customer ID</label><input required id="docCustomerId" type="number" min="1"></div>
+            <div><label>File (.pdf .png .jpg .doc .docx, max 10MB)</label><input required id="docFile" type="file"></div>
+          </form>
+          <div class="form-actions"><button class="btn" onclick="submitDocument(event)">Upload</button></div>
+        </div>
+
+        <div class="card">
+          <h3>Documents</h3>
+          <div id="documentsTable"></div>
+        </div>
+      </section>
+
+      <!-- STAFF (ADMIN ONLY) -->
+      <section id="panel-staff" class="tab-panel">
+        <h2>Staff Management</h2>
+        <p class="section-sub">Create Agent or Admin accounts.</p>
+        <div class="card">
+          <form class="grid-form">
+            <div><label>Name</label><input required id="staffName"></div>
+            <div><label>Email</label><input required type="email" id="staffEmail"></div>
+            <div><label>Password</label><input required id="staffPassword" minlength="6"></div>
+            <div><label>Role</label>
+              <select id="staffRole">
+                <option value="agent">Agent</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+          </form>
+          <div class="form-actions"><button class="btn" onclick="submitStaff(event)">Create Staff Account</button></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+<script src="/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "insurance-management-platform-server",
+  "version": "1.0.0",
+  "description": "Insurance Management Platform backend — pure Node.js (no external dependencies), JWT-style auth, JSON file datastore.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
